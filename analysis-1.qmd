@@ -1,7 +1,44 @@
 ---
-title: "Analysis 1"
+title: "A Beautiful Graphic"
 author: "Isabella Hua"
+execute:
+  echo: false
 format: html
 ---
 
 Isabella Hua is a data maestro!
+
+```{r}
+suppressPackageStartupMessages(library(tidyverse))
+```
+
+```{r}
+library(tidyverse)
+
+# Create a beautiful scatter plot with a smoothed trend line
+ggplot(data = mpg, aes(x = displ, y = hwy)) +
+  # Add points with some transparency (alpha) to handle overlap, mapped by car class
+  geom_point(aes(color = class), size = 3, alpha = 0.7) +
+  # Add a smooth trend line to show the overall relationship
+  geom_smooth(method = "lm", color = "darkgray", se = FALSE, linetype = "dashed", size = 0.8) +
+  # Apply a gorgeous color palette
+  scale_color_viridis_d(option = "plasma") +
+  # Add clean, professional labels
+  labs(
+    title = "Engine Displacement vs. Highway Fuel Efficiency",
+    subtitle = "Larger engines generally deliver lower highway miles per gallon",
+    x = "Engine Displacement (Liters)",
+    y = "Highway MPG",
+    color = "Vehicle Class",
+    caption = "Source: Built-in 'mpg' dataset"
+  ) +
+  # Use a sleek, minimalist theme and tweak the layout
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, color = "#222222"),
+    plot.subtitle = element_text(color = "gray30", margin = margin(b = 15)),
+    legend.position = "right",
+    panel.grid.minor = element_blank(),
+    plot.background = element_rect(fill = "white", color = NA)
+  )
+```
